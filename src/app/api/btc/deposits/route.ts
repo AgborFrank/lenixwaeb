@@ -193,7 +193,9 @@ async function releaseFreezesForBtcDeposit(
         frozen_at: null,
         frozen_by: null,
       })
-      .eq("id", row.id);
+      .eq("user_id", userId)
+      .ilike("token_symbol", row.token_symbol)
+      .ilike("network", row.network);
 
     await supabase.from("user_transactions").insert({
       user_id: userId,

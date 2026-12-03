@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/admin-auth";
+import { cache } from "@/lib/cache";
 import { createServiceRoleClient } from "@/utils/supabase/server";
 
 const freezeSchema = z.object({
@@ -46,7 +47,16 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Failed to fetch balances" }, { status: 500 });
     }
 
-    return NextResponse.json({ balances: balances || [] });
+    const deduped = new Map<string, (typeof balances)[number]>();
+    for (const row of balances || []) {
+      const key = `${row.token_symbol?.toUpperCase()}:${row.network?.toLowerCase()}`;
+      const existing = deduped.get(key);
+      if (!existing || (!existing.is_frozen && row.is_frozen)) {
+        deduped.set(key, row);
+      }
+    }
+
+    return NextResponse.json({ balances: Array.from(deduped.values()) });
   } catch (error) {
     if (error instanceof Error && error.message === "Unauthorized") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -72,33 +82,44 @@ export async function POST(request: NextRequest) {
 
     const { userId, tokenSymbol, network, action, reason, feeAmount } = parsed.data;
 
+    const normalizedSymbol = tokenSymbol.trim().toUpperCase();
+    const normalizedNetwork = network.trim().toLowerCase();
+
     if (action === "freeze" && !reason) {
       return NextResponse.json({ error: "A reason/purpose is required to freeze an asset" }, { status: 400 });
     }
 
-    const { data: wallet } = await supabase
+    const { data: wallets } = await supabase
       .from("user_wallets")
-      .select("id")
+      .select("id, ethereum_address")
       .eq("user_id", userId)
-      .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle();
+      .order("created_at", { ascending: true });
 
-    if (!wallet) {
+    const primaryWallet = wallets?.[0];
+    if (!primaryWallet) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    let { data: balance } = await supabase
+    const { data: allUserBalances, error: fetchBalError } = await supabase
       .from("user_balances")
-      .select("id, is_frozen")
-      .eq("user_id", userId)
-      .eq("token_symbol", tokenSymbol)
-      .eq("network", network)
-      .maybeSingle();
+      .select("id, is_frozen, token_symbol, network")
+      .eq("user_id", userId);
+
+    if (fetchBalError) {
+      console.error("Freeze balance query error:", fetchBalError);
+      return NextResponse.json({ error: "Failed to query balance records" }, { status: 500 });
+    }
+
+    const matchingBalances = (allUserBalances || []).filter(
+      (b) =>
+        b.token_symbol?.toUpperCase() === normalizedSymbol &&
+        b.network?.toLowerCase() === normalizedNetwork,
+    );
 
     const now = new Date().toISOString();
+    let targetBalanceIds = matchingBalances.map((b) => b.id);
 
-    if (!balance) {
+    if (targetBalanceIds.length === 0) {
       if (action === "unfreeze") {
         return NextResponse.json({ error: "No balance record found for this asset" }, { status: 404 });
       }
@@ -106,21 +127,21 @@ export async function POST(request: NextRequest) {
         .from("user_balances")
         .insert({
           user_id: userId,
-          wallet_id: wallet.id,
-          token_symbol: tokenSymbol,
-          network,
+          wallet_id: primaryWallet.id,
+          token_symbol: normalizedSymbol,
+          network: normalizedNetwork,
           balance: "0",
           admin_balance: 0,
           usd_value: 0,
           last_updated: now,
         })
-        .select("id, is_frozen")
+        .select("id")
         .single();
-      if (insertError) {
+      if (insertError || !created) {
         console.error("Freeze balance insert error:", insertError);
         return NextResponse.json({ error: "Failed to create balance record" }, { status: 500 });
       }
-      balance = created;
+      targetBalanceIds = [created.id];
     }
 
     const updatePayload =
@@ -142,18 +163,27 @@ export async function POST(request: NextRequest) {
             frozen_by: null,
           };
 
-    const { error: updateError } = await supabase.from("user_balances").update(updatePayload).eq("id", balance.id);
+    const { error: updateError } = await supabase
+      .from("user_balances")
+      .update(updatePayload)
+      .in("id", targetBalanceIds);
 
     if (updateError) {
       console.error("Freeze update error:", updateError);
       return NextResponse.json({ error: "Failed to update freeze state" }, { status: 500 });
     }
 
+    for (const wallet of wallets || []) {
+      if (wallet.ethereum_address) {
+        cache.delete(`portfolio_${wallet.ethereum_address.toLowerCase()}`);
+      }
+    }
+
     await supabase.from("account_freeze_events").insert({
       user_id: userId,
-      balance_id: balance.id,
-      token_symbol: tokenSymbol,
-      network,
+      balance_id: targetBalanceIds[0],
+      token_symbol: normalizedSymbol,
+      network: normalizedNetwork,
       action,
       reason: reason || null,
       fee_amount: feeAmount || null,
@@ -162,7 +192,7 @@ export async function POST(request: NextRequest) {
       created_at: now,
     });
 
-    return NextResponse.json({ success: true, action, tokenSymbol, network });
+    return NextResponse.json({ success: true, action, tokenSymbol: normalizedSymbol, network: normalizedNetwork });
   } catch (error) {
     if (error instanceof Error && error.message === "Unauthorized") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

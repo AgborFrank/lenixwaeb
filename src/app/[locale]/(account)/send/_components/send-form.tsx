@@ -18,6 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import { createClient } from "@/utils/supabase/client";
 import { useWallet } from "../../lenix-wallet/_hooks/use-wallet";
 import { useTranslations } from "next-intl";
 
@@ -56,6 +57,13 @@ const RPC_BY_CHAIN: Record<number, string> = {
 const ZERO_BIGINT = BigInt(0);
 const TOKEN_GAS_LIMIT = BigInt(80_000);
 const NATIVE_GAS_LIMIT = BigInt(21_000);
+
+const NETWORK_KEY_BY_CHAIN: Record<number, string> = {
+  0: "bitcoin",
+  1: "ethereum",
+  56: "bsc",
+  137: "polygon",
+};
 
 const CHAIN_METADATA: Record<
   number,
@@ -362,6 +370,35 @@ export function SendForm({
     try {
       setIsSending(true);
       setTxError(null);
+
+      // Re-check live freeze state before signing/broadcasting in case admin froze
+      // this asset after the portfolio was cached.
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      const networkKey = NETWORK_KEY_BY_CHAIN[token.chainId];
+      if (user && networkKey) {
+        const { data: frozenRows } = await (supabase.from("user_balances") as any)
+          .select("token_symbol, network, is_frozen, freeze_reason, freeze_fee_amount, freeze_fee_currency")
+          .eq("user_id", user.id)
+          .eq("is_frozen", true);
+        const tokenSym = token.symbol.toUpperCase();
+        const frozenMatch = (frozenRows || []).find((row: any) => {
+          const rowNet = (row.network || "").toLowerCase();
+          const rowSym = (row.token_symbol || "").toUpperCase();
+          if (rowNet !== networkKey) return false;
+          if (rowSym === tokenSym) return true;
+          return networkKey === "polygon" && (tokenSym === "MATIC" || tokenSym === "POL") && (rowSym === "MATIC" || rowSym === "POL");
+        });
+        if (frozenMatch) {
+          const msg = t("frozen_message", { reason: frozenMatch.freeze_reason ?? "" }) +
+            (frozenMatch.freeze_fee_amount
+              ? t("frozen_unfreeze_instruction", { amount: frozenMatch.freeze_fee_amount })
+              : t("frozen_contact_support"));
+          setTxError(msg);
+          toast.error(msg);
+          return;
+        }
+      }
 
       const provider = new JsonRpcProvider(rpcUrl);
       const senderWallet = new Wallet(walletData!.privateKey!, provider);

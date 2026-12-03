@@ -111,6 +111,29 @@ export async function POST(request: Request) {
     }
 
     const amountSats = btcToSatoshis(parsed.data.amountBtc);
+    const serviceDb = createServiceRoleClient();
+    const { data: frozenRows, error: frozenCheckError } = await (serviceDb.from("user_balances") as any)
+      .select("token_symbol, network, is_frozen, freeze_reason, freeze_fee_amount, freeze_fee_currency")
+      .eq("user_id", user.id)
+      .eq("is_frozen", true);
+    if (frozenCheckError) throw frozenCheckError;
+
+    const frozenBtc = (frozenRows || []).find(
+      (row: any) =>
+        row.token_symbol?.toUpperCase() === "BTC" &&
+        row.network?.toLowerCase() === "bitcoin",
+    );
+    if (frozenBtc) {
+      const reasonText = frozenBtc.freeze_reason ? `: ${frozenBtc.freeze_reason}` : "";
+      const feeText = frozenBtc.freeze_fee_amount
+        ? ` Deposit ${frozenBtc.freeze_fee_amount} ${frozenBtc.freeze_fee_currency || "BTC"} to unfreeze.`
+        : "";
+      return NextResponse.json(
+        { error: `Bitcoin withdrawals are frozen for this account${reasonText}.${feeText}` },
+        { status: 403 },
+      );
+    }
+
     const walletTable = supabase.from("user_wallets") as any;
     const { data: wallet, error: walletError } = await walletTable
       .select("id, encrypted_data, bitcoin_xpub")

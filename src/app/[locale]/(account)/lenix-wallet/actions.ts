@@ -428,14 +428,23 @@ export async function getWalletPortfolio(address: string): Promise<WalletPortfol
         allTokens = await enrichTokensWithPrices(allTokens);
 
         // Attach admin freeze state (set via /api/admin/freeze) so the UI can show a
-        // frozen badge and block sends. Match by symbol + network first, falling back
-        // to symbol-only since some tokens' `network` naming doesn't line up 1:1.
+        // frozen badge and block sends. Match by symbol + network (preferring any frozen
+        // row if multiple wallet_id rows exist for the same asset).
         allTokens = allTokens.map(token => {
             const symbol = (token.contract_ticker_symbol || token.symbol || '').toUpperCase();
-            const chainName = CHAIN_ID_MAP[token.chainId];
+            const chainName = CHAIN_ID_MAP[token.chainId]?.toLowerCase();
+            const symbolMatches = (dbSym?: string | null) => {
+                const upper = (dbSym || '').toUpperCase();
+                if (upper === symbol) return true;
+                return chainName === 'polygon' && (symbol === 'MATIC' || symbol === 'POL') && (upper === 'MATIC' || upper === 'POL');
+            };
+            const matchingEntries = dbBalances.filter(
+                b => symbolMatches(b.token_symbol) && b.network?.toLowerCase() === chainName
+            );
             const dbEntry =
-                dbBalances.find(b => b.token_symbol?.toUpperCase() === symbol && b.network === chainName) ||
-                dbBalances.find(b => b.token_symbol?.toUpperCase() === symbol);
+                matchingEntries.find(b => b.is_frozen) ||
+                matchingEntries[0] ||
+                (!chainName ? dbBalances.find(b => symbolMatches(b.token_symbol) && b.is_frozen) : undefined);
 
             if (dbEntry?.is_frozen) {
                 return {
