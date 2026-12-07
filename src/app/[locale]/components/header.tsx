@@ -491,13 +491,6 @@ export default function Header() {
                   <span>{t("solutions.enforcement.title")}</span>
                 </Link>
               </div>
-              <a
-                href="#"
-                className="block px-3 py-2 text-white hover:text-gray-300"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Blog
-              </a>
               <Link
                 href="/blockchain-forensics"
                 className="block px-3 py-2 text-white hover:text-gray-300 cursor-pointer"

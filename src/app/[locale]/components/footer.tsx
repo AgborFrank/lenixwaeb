@@ -3,30 +3,11 @@
 import { ArrowRight, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import {
-  FaXTwitter,
-  FaFacebook,
-  FaInstagram,
-  FaDiscord,
-  FaMedium,
-  FaLinkedin,
-  FaYoutube,
-} from "react-icons/fa6";
 import { LanguagePicker } from "./language-picker";
 import { addressLines, useCompanyContact } from "./company-contact";
 import { useTranslations } from "next-intl";
 import { airdropEnabled } from "@/lib/feature-flags";
 import { home } from "@/lib/home-styles";
-
-const SOCIAL_LINKS = [
-  { href: "#", label: "X (Twitter)", Icon: FaXTwitter },
-  { href: "#", label: "Facebook", Icon: FaFacebook },
-  { href: "#", label: "Instagram", Icon: FaInstagram },
-  { href: "#", label: "Discord", Icon: FaDiscord },
-  { href: "#", label: "Medium", Icon: FaMedium },
-  { href: "#", label: "LinkedIn", Icon: FaLinkedin },
-  { href: "#", label: "YouTube", Icon: FaYoutube },
-] as const;
 
 function FooterLink({
   href,
@@ -96,19 +77,6 @@ export default function Footer() {
               ) : null}
             </div>
 
-            <div className="flex flex-wrap gap-2 mb-8">
-              {SOCIAL_LINKS.map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-md bg-neutral-900 text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-
             <LanguagePicker showFullName isDark menuSide="top" />
           </div>
 
@@ -123,9 +91,6 @@ export default function Footer() {
               <FooterLink href="/solutions">{t("Header.nav.solutions")}</FooterLink>
             </li>
             <li>
-              <FooterLink href="#">{t("Footer.links.ecosystem")}</FooterLink>
-            </li>
-            <li>
               <FooterLink href="/token">{t("Footer.links.tokenomics")}</FooterLink>
             </li>
             <li>
@@ -135,9 +100,6 @@ export default function Footer() {
               <FooterLink href="/about" external>
                 {t("Footer.links.whitepaper")}
               </FooterLink>
-            </li>
-            <li>
-              <FooterLink href="#">{t("Footer.links.roadmap")}</FooterLink>
             </li>
             <li>
               <FooterLink href="/wallet-decryption">{t("Footer.links.wallet_decryption")}</FooterLink>
@@ -191,34 +153,13 @@ export default function Footer() {
               </li>
             ) : null}
             <li>
-              <FooterLink href="#">{t("Footer.links.blog")}</FooterLink>
-            </li>
-            <li>
-              <FooterLink href="#">{t("Footer.links.documentation")}</FooterLink>
-            </li>
-            <li>
-              <FooterLink href="#">{t("Footer.links.api_docs")}</FooterLink>
-            </li>
-            <li>
               <FooterLink href="/contact">{t("Header.nav.contact")}</FooterLink>
-            </li>
-            <li>
-              <FooterLink href="#">{t("Footer.links.support")}</FooterLink>
             </li>
           </FooterColumn>
 
           <FooterColumn title={t("Footer.headings.legal")}>
             <li>
-              <FooterLink href="#">{t("Footer.links.terms")}</FooterLink>
-            </li>
-            <li>
-              <FooterLink href="#">{t("Footer.links.cookie")}</FooterLink>
-            </li>
-            <li>
               <FooterLink href="/privacy-policy">{t("Footer.links.privacy")}</FooterLink>
-            </li>
-            <li>
-              <FooterLink href="#">{t("Footer.links.disclaimer")}</FooterLink>
             </li>
             <li className="pt-2">
               <Link href="/crypto-recovery" className={`${home.btnPrimary} gap-2`}>
@@ -244,7 +185,7 @@ export default function Footer() {
                 height={40}
               />
             </a>
-            <Link href="https://shorturl.at/FVVpk" target="_blank" rel="noopener noreferrer">
+            <Link href="https://drive.google.com/file/d/16ddBXZwRCuYYybricoImdH4G8IHqxcZL/view?usp=sharing" target="_blank" rel="noopener noreferrer">
               <Image
                 src="/assets/img/appstore.png"
                 alt="App Store"
