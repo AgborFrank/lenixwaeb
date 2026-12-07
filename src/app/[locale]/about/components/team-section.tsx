@@ -1,4 +1,4 @@
-import { Linkedin, Twitter, Mail, Globe } from "lucide-react";
+import { Globe } from "lucide-react";
 
 export default function TeamSection() {
   return (
@@ -40,31 +40,11 @@ export default function TeamSection() {
                 <p className="text-yellow-400 font-medium mb-3">
                   Chief Executive Officer
                 </p>
-                <p className="text-gray-300 text-sm mb-6 leading-relaxed">
+                <p className="text-gray-300 text-sm leading-relaxed">
                   Former VP at Coinbase with 15+ years in fintech. Led the
                   development of multiple successful crypto platforms and has
                   been featured in Forbes.
                 </p>
-                <div className="flex justify-center gap-3">
-                  <a
-                    href="#"
-                    className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-yellow-400 transition-colors"
-                  >
-                    <Linkedin className="w-4 h-4 text-white" />
-                  </a>
-                  <a
-                    href="#"
-                    className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-yellow-400 transition-colors"
-                  >
-                    <Twitter className="w-4 h-4 text-white" />
-                  </a>
-                  <a
-                    href="#"
-                    className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-yellow-400 transition-colors"
-                  >
-                    <Mail className="w-4 h-4 text-white" />
-                  </a>
-                </div>
               </div>
             </div>
 
@@ -86,31 +66,11 @@ export default function TeamSection() {
                 <p className="text-yellow-400 font-medium mb-3">
                   Chief Technology Officer
                 </p>
-                <p className="text-gray-300 text-sm mb-6 leading-relaxed">
+                <p className="text-gray-300 text-sm leading-relaxed">
                   Blockchain architect with experience at Ethereum Foundation.
                   Expert in smart contracts, DeFi protocols, and scalable
                   blockchain solutions.
                 </p>
-                <div className="flex justify-center gap-3">
-                  <a
-                    href="#"
-                    className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-yellow-400 transition-colors"
-                  >
-                    <Linkedin className="w-4 h-4 text-white" />
-                  </a>
-                  <a
-                    href="#"
-                    className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-yellow-400 transition-colors"
-                  >
-                    <Twitter className="w-4 h-4 text-white" />
-                  </a>
-                  <a
-                    href="#"
-                    className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-yellow-400 transition-colors"
-                  >
-                    <Mail className="w-4 h-4 text-white" />
-                  </a>
-                </div>
               </div>
             </div>
 
@@ -132,30 +92,10 @@ export default function TeamSection() {
                 <p className="text-yellow-400 font-medium mb-3">
                   Chief Compliance Officer
                 </p>
-                <p className="text-gray-300 text-sm mb-6 leading-relaxed">
+                <p className="text-gray-300 text-sm leading-relaxed">
                   Former SEC attorney with deep expertise in crypto regulations.
                   Ensures our platform meets global compliance standards.
                 </p>
-                <div className="flex justify-center gap-3">
-                  <a
-                    href="#"
-                    className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-yellow-400 transition-colors"
-                  >
-                    <Linkedin className="w-4 h-4 text-white" />
-                  </a>
-                  <a
-                    href="#"
-                    className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-yellow-400 transition-colors"
-                  >
-                    <Twitter className="w-4 h-4 text-white" />
-                  </a>
-                  <a
-                    href="#"
-                    className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-yellow-400 transition-colors"
-                  >
-                    <Mail className="w-4 h-4 text-white" />
-                  </a>
-                </div>
               </div>
             </div>
           </div>
