@@ -15,13 +15,13 @@ export const metadata: Metadata = {
 export default function RecoveryScamChecksPage() {
   return (
     <>
-      <Header />
+      <Header hideCryptoRecoveryLinks />
       <WalletRecoveryArticle
         article={article}
         imageSrc="/assets/img/scale.webp"
         imageAlt="Scale representing checks used to judge a wallet recovery provider"
       />
-      <Footer />
+      <Footer hideCryptoRecoveryLinks />
     </>
   );
 }

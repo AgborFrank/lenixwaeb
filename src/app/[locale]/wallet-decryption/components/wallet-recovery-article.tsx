@@ -118,11 +118,14 @@ function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
             </p>
           );
         }
-        return (
-          <p key={index} className="text-base text-neutral-300 leading-relaxed">
-            <ArticleRichText text={block.text} />
-          </p>
-        );
+        if (block.type === "p") {
+          return (
+            <p key={index} className="text-base text-neutral-300 leading-relaxed">
+              <ArticleRichText text={block.text} />
+            </p>
+          );
+        }
+        return null;
       })}
     </div>
   );

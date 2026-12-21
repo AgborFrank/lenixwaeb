@@ -55,7 +55,11 @@ if (walletConnectOn) {
   HeaderWalletButtons = walletActions.HeaderWalletButtons;
 }
 
-export default function Header() {
+export default function Header({
+  hideCryptoRecoveryLinks = false,
+}: {
+  hideCryptoRecoveryLinks?: boolean;
+} = {}) {
   const t = useTranslations("Header");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSolutionsOpen, setIsSolutionsOpen] = useState(false);
@@ -193,6 +197,7 @@ export default function Header() {
                   </Link>
                 </DropdownMenuItem>
 
+                {hideCryptoRecoveryLinks ? null : (
                 <DropdownMenuItem className="focus:bg-white/5 cursor-pointer rounded-lg p-0 mt-1">
                   <Link
                     href="/crypto-recovery"
@@ -211,6 +216,7 @@ export default function Header() {
                     </div>
                   </Link>
                 </DropdownMenuItem>
+                )}
 
                 <DropdownMenuItem className="focus:bg-white/5 cursor-pointer rounded-lg p-0 mt-1">
                   <Link
@@ -277,12 +283,14 @@ export default function Header() {
             >
               <span>{t("nav.blockchain_forensics")}</span>
             </Link>
+            {hideCryptoRecoveryLinks ? null : (
             <Link
               href="/crypto-recovery"
               className="flex items-center space-x-1 text-white hover:text-gray-300 cursor-pointer"
             >
               <span>{t("nav.asset_recovery")}</span>
             </Link>
+            )}
             <Link
               href="/banking-finance"
               className="flex items-center space-x-1 text-white hover:text-gray-300 cursor-pointer"
@@ -458,6 +466,7 @@ export default function Header() {
                   <Landmark className="h-4 w-4 text-yellow-400" />
                   <span>{t("solutions.finance.title")}</span>
                 </Link>
+                {hideCryptoRecoveryLinks ? null : (
                 <Link
                   href="/crypto-recovery"
                   className="flex items-center gap-3 px-3 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg mx-2"
@@ -466,6 +475,7 @@ export default function Header() {
                   <ShieldCheck className="h-4 w-4 text-yellow-400" />
                   <span>{t("nav.crypto_recovery")}</span>
                 </Link>
+                )}
                 <Link
                   href="/purchase-refund"
                   className="flex items-center gap-3 px-3 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg mx-2"
@@ -505,6 +515,7 @@ export default function Header() {
               >
                 <span>{t("nav.blockchain_forensics")}</span>
               </Link>
+              {hideCryptoRecoveryLinks ? null : (
               <Link
                 href="/crypto-recovery"
                 className="block px-3 py-2 text-white hover:text-gray-300 cursor-pointer"
@@ -512,6 +523,7 @@ export default function Header() {
               >
                 <span>{t("nav.crypto_recovery")}</span>
               </Link>
+              )}
               <Link
                 href="/banking-finance"
                 className="block px-3 py-2 text-white hover:text-gray-300 cursor-pointer"

@@ -27,7 +27,7 @@ export function ArticleRichText({ text, className }: ArticleRichTextProps) {
           return (
             <code
               key={index}
-              className="rounded bg-neutral-900 px-1 py-0.5 font-mono text-[0.9em] text-neutral-200"
+              className="rounded bg-neutral-900 px-1 py-0.5 font-mono text-sm text-neutral-200"
             >
               {part.slice(1, -1)}
             </code>
