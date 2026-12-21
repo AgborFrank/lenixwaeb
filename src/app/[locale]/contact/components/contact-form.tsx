@@ -169,6 +169,13 @@ export default function ContactForm({ compact = false }: ContactFormProps) {
         <p className="mt-1.5 text-sm text-neutral-500">{t("subtitle")}</p>
       </div>
 
+      <p
+        role="note"
+        className="mb-4 rounded-md border border-yellow-400/40 bg-yellow-400/10 px-3 py-2 text-sm font-medium text-yellow-200"
+      >
+        Never enter a seed phrase or password.
+      </p>
+
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
