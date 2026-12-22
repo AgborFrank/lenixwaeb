@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import Header from "../../components/header";
 import Footer from "../../components/footer";
 import WalletRecoveryArticle from "../components/wallet-recovery-article";
@@ -6,13 +8,34 @@ import articleJson from "../../../../../messages/en/metamask-password-recovery.j
 import type { WalletRecoveryArticleContent } from "@/lib/wallet-recovery-article";
 
 const article = articleJson as WalletRecoveryArticleContent;
+const CANONICAL =
+  "https://lenixprotocol.com/en/wallet-decryption/metamask-password-recovery";
 
-export const metadata: Metadata = {
-  title: { absolute: article.meta.title },
-  description: article.meta.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  if (locale !== "en") {
+    return {};
+  }
 
-export default function MetaMaskPasswordRecoveryPage() {
+  return {
+    title: { absolute: article.meta.title },
+    description: article.meta.description,
+    alternates: {
+      canonical: CANONICAL,
+      languages: {
+        en: CANONICAL,
+        "x-default": CANONICAL,
+      },
+    },
+  };
+}
+
+export default async function MetaMaskPasswordRecoveryPage() {
+  const locale = await getLocale();
+  if (locale !== "en") {
+    notFound();
+  }
+
   return (
     <>
       <Header />
