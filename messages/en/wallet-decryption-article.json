@@ -1,0 +1,477 @@
+{
+  "meta": {
+    "title": "Crypto Wallet Password Recovery Service | Lenix Protocol",
+    "description": "Crypto wallet recovery service for wallets you own. We review all BTC and ERC-20 wallet cases before paid work. We never ask for your seed."
+  },
+  "slug": "/en/wallet-decryption",
+  "h1": "Crypto wallet recovery service for wallets you already own",
+  "byline": "By Lenix Research Team · Last reviewed: December 21, 2026",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Can a crypto wallet password be recovered?**"
+    },
+    {
+      "type": "quote",
+      "text": "Sometimes. It works when you still have the wallet file, the device or a partial backup, and you remember parts of the password. It fails when you only have an address, or the password is long, random and unrecorded. Lenix is a crypto wallet recovery service that tells you which case you are in before any paid work."
+    },
+    {
+      "type": "p",
+      "text": "**We will never ask for your seed phrase.** Not in a web form, chat, email or call. We also never ask for private keys, screen sharing, verification deposits or release fees."
+    },
+    {
+      "type": "h2",
+      "text": "Who our crypto wallet recovery service is for"
+    },
+    {
+      "type": "p",
+      "text": "Most people who contact a recovery team still own the wallet. They have the file, the device or an old backup. What they lost is the password, the PIN path or a readable seed. We work on wallets you own or are legally authorized to recover. We do not work on third-party addresses, wallet files bought online or credentials obtained without consent."
+    },
+    {
+      "type": "p",
+      "text": "Four situations come up most often. Here is what we need to see in each."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Forgotten wallet password.** The encrypted file itself (a wallet.dat file, an Electrum wallet file, a MetaMask vault or a keystore) and whatever you remember about the password. This is the case behind most requests for wallet password recovery.",
+        "**Damaged or partial files.** The damaged file, every older copy you can find, and the drive or device they came from. Stop using that drive and make a copy before you try anything else.",
+        "**Estate and legal matters.** Proof that you are authorized to act for the holder, such as an executor, trustee or counsel, plus the same file and device details.",
+        "**Operational lockout.** For a treasury or operations wallet: the wallet file or signer device, a note of who last had access, and how the password was created and stored."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Can we recover it? A quick feasibility check"
+    },
+    {
+      "type": "p",
+      "text": "No provider can reset a wallet password, because the password is not stored anywhere to be reset. Bitcoin Core's documentation says plainly that there is no way to recover a passphrase. Electrum's FAQ says it is not possible to recover your password, and that if you lose both password and seed there is no way to recover your money. What a recovery attempt can do is test candidate passwords built from what you remember. That is a search, and a search only works when the target is small enough to cover. Any crypto wallet recovery service that implies otherwise is selling something it cannot deliver."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Usually possible",
+        "Usually not possible"
+      ],
+      "rows": [
+        [
+          "You hold the wallet file and remember part of the password",
+          "You have no file and only an address"
+        ],
+        [
+          "Your encrypted wallet file is from a standard BTC or ERC-20 wallet",
+          "You have no seed and the hardware wallet's PIN is lost"
+        ],
+        [
+          "An old device that still powers on and holds the wallet",
+          "An exchange account (contact the exchange)"
+        ],
+        [
+          "A damaged wallet file where older copies exist",
+          "A strong random password with no hints and no written record"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If you are in the right-hand column, we will say so early. We would rather decline than keep a case open."
+    },
+    {
+      "type": "h2",
+      "text": "Wallet types we work with"
+    },
+    {
+      "type": "p",
+      "text": "Coverage depends on the file format, how complete your backup is and how strong the encryption is. Lenix supports all BTC and ERC-20 wallets. This table lists common formats a crypto wallet recovery service works with, including other standard BTC and ERC-20 wallet formats not named here."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Wallet",
+        "What you need to have",
+        "What can sometimes be recovered"
+      ],
+      "rows": [
+        [
+          "Bitcoin Core (wallet.dat)",
+          "The wallet.dat file or a backup copy, plus password fragments",
+          "Access to the keys in the file once the password is found"
+        ],
+        [
+          "Electrum",
+          "The wallet file. If you have the seed, restore from it instead",
+          "Access to the wallet file's keys"
+        ],
+        [
+          "MetaMask (browser vault)",
+          "The vault data from the browser profile where MetaMask was installed",
+          "Access to the vault once the password is found"
+        ],
+        [
+          "JSON and UTC keystores",
+          "The keystore file",
+          "Access to the key inside the file"
+        ],
+        [
+          "BIP38 encrypted keys",
+          "The 58-character encrypted key string",
+          "The private key, if the passphrase is found"
+        ],
+        [
+          "Other standard BTC and ERC-20 wallet formats",
+          "The encrypted wallet file, vault or backup for that format, plus password fragments",
+          "Access to the keys in the file once the password is found"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Open-source tools such as hashcat and BTCRecover publish support for several of these formats, which shows they are well understood technically. It does not make them easy. BIP38 keys, for example, use scrypt specifically to resist brute-force attacks, so memory beats machines there."
+    },
+    {
+      "type": "p",
+      "text": "Two of these have their own guides. If you have a [forgotten Bitcoin Core or Electrum password](https://lenixprotocol.com/en/wallet-decryption/forgot-bitcoin-wallet-password), start there for the file checklist and the password worksheet. If you need [MetaMask without a recovery phrase](https://lenixprotocol.com/en/wallet-decryption/metamask-password-recovery), that page covers what the vault allows and what it does not."
+    },
+    {
+      "type": "h2",
+      "text": "How remembered fragments decide the odds"
+    },
+    {
+      "type": "p",
+      "text": "Computing power gets the attention. What you remember matters more. The table counts candidate passwords for four situations. The arithmetic is ours; each count follows from the formula in the middle column."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Situation",
+        "Formula",
+        "Candidates"
+      ],
+      "rows": [
+        [
+          "Fully random 8 characters from the 95 printable ASCII symbols",
+          "95^8",
+          "6,634,204,312,890,625 (about 6.6 × 10^15)"
+        ],
+        [
+          "Fully random 12 characters from the same 95 symbols",
+          "95^12",
+          "about 5.4 × 10^23"
+        ],
+        [
+          "Known base word, 1 to 4 trailing digits, an optional trailing symbol (32 options, or none), capitalized or not",
+          "(10 + 100 + 1,000 + 10,000) × 33 × 2",
+          "733,260"
+        ],
+        [
+          "The same base word, but you are unsure which of 20 words it was",
+          "20 × 733,260",
+          "14,665,200"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The third row is about nine billion times smaller than the first. Same wallet, same software, same hardware: the third search has about nine billion times less to check. Whether the larger search is within reach depends on the wallet format and the hardware, which is why we assess before we quote. A one-character slip in a 12-character password you otherwise remember is smaller still: 12 positions × 94 replacement characters = 1,128 candidates."
+    },
+    {
+      "type": "p",
+      "text": "We do not publish guesses-per-second figures, because speed depends on the wallet format and the hardware, and a number without both is marketing. Public benchmarks from the tools themselves exist for readers who want them. The point stands without them. A serious crypto wallet recovery service will ask what you remember before it quotes anything, because that answer sets the odds."
+    },
+    {
+      "type": "p",
+      "text": "Before you contact anyone, write down every base word, number, symbol and habit you might have used:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "names, words and phrases you often built passwords from;",
+        "years, dates and number habits (trailing digits, repeated digits);",
+        "symbols you tend to add, and whether you capitalized the first letter;",
+        "keyboard patterns, and any older password you reused in part."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The [password worksheet](https://lenixprotocol.com/en/wallet-decryption/forgot-bitcoin-wallet-password) walks through these prompts in more detail."
+    },
+    {
+      "type": "h2",
+      "text": "How a recovery works, step by step"
+    },
+    {
+      "type": "p",
+      "text": "Here is how our crypto wallet recovery service runs, from first message to restored access."
+    },
+    {
+      "type": "ol",
+      "items": [
+        "**Submit the case.** Tell us the wallet type, what backup material exists and any password hints or patterns you remember. You get a go or no-go on viability, with the reason. Initial viability review is part of intake.",
+        "**Scope and feasibility.** If the case is worth attempting, you receive the scope, the expected effort and the fee terms before you commit to paid work. Assessment and recovery happen first. Lenix is then paid a percentage of the recovered funds, so the fee is success-based and nothing is paid upfront.",
+        "**Controlled recovery.** If you engage us, the work runs in a controlled environment. You regain access and move the assets on your own schedule."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "At each step you can stop. At no step do we need your seed phrase."
+    },
+    {
+      "type": "h2",
+      "text": "What we refuse, and why"
+    },
+    {
+      "type": "p",
+      "text": "Wallet recovery is a common scam category, so our refusals are part of the service. A crypto wallet recovery service that cannot say no is not one to trust. We decline:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "wallets you do not own and cannot show authority over;",
+        "public addresses with no file, device or backup;",
+        "wallet files bought online;",
+        "exchange account resets;",
+        "any request to share your screen, pay a verification deposit or pay a gas or release fee in advance;",
+        "any request for a seed phrase, in any form;",
+        "any case where we would have to promise a result to win it."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Fraudulent recovery sites use these patterns, and U.S. agencies warn about them. The full list of warning signs, with sources, is in our guide on [how to spot a fake recovery service](https://lenixprotocol.com/en/wallet-decryption/recovery-scam-checks). **We will never ask for your seed phrase.**"
+    },
+    {
+      "type": "h2",
+      "text": "Handling your wallet file safely"
+    },
+    {
+      "type": "p",
+      "text": "Wallet files are sensitive even when they are encrypted, because an attacker can attempt the same password search we would. So how a crypto wallet recovery service handles your file matters as much as whether it can open it. Ask every provider the same three questions: where does the file go, who can open it, and when is it deleted?"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "We work on a copy, not on your original.",
+        "Wallet materials are processed in a defined chain of custody with access controls, not passed through informal channels.",
+        "Wallet files are shared through a secure vault system with no third-party access. Access is restricted to Lenix's technical team and the client, and files are removed when the case is complete or when the client asks."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "You can read more about [how we handle sensitive files](https://lenixprotocol.com/en/security)."
+    },
+    {
+      "type": "h2",
+      "text": "Estates and authorized representatives"
+    },
+    {
+      "type": "p",
+      "text": "Executors, trustees and counsel often face a wallet with no password written down. The same limits apply: we need proof of authority, and we need a file, device or backup to work from. The wallet may be in a password manager entry, an old laptop, a backup drive or a note in the holder's papers; a short inventory of those places is the best first step. If the holder left only an address, there is nothing to decrypt. For [estate and inheritance cases](https://lenixprotocol.com/en/crypto-asset-identification), we start with what documents exist and what the holder was known to use."
+    },
+    {
+      "type": "h2",
+      "text": "Ask for an assessment"
+    },
+    {
+      "type": "p",
+      "text": "Our crypto wallet recovery service starts with an assessment. Describe the wallet type and what backup you still have. Never send a password or seed. **We will never ask for your seed phrase.**"
+    },
+    {
+      "type": "cta",
+      "label": "Request an assessment",
+      "href": "https://lenixprotocol.com/en/contact"
+    }
+  ],
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Can a forgotten crypto wallet password be recovered?",
+        "a": "Sometimes. It depends on what you still have and what you remember. If you hold the wallet file and recall parts of the password, a structured search can work. If you have only an address, or a long random password with no record of it, it cannot be done. We tell you which case you are in before any paid work."
+      },
+      {
+        "q": "Do I need to send you my seed phrase or password?",
+        "a": "No. Never. We will never ask for your seed phrase, private keys or wallet password, and nobody who does is acting in your interest. Do not type them into a web form, chat window or email."
+      },
+      {
+        "q": "What if I only remember part of my password?",
+        "a": "That is the most common starting point, and it is useful. Each fragment you remember cuts the number of candidates sharply. Write down base words, numbers, symbols and habits before you contact anyone."
+      },
+      {
+        "q": "Can you recover a wallet if I only have the address?",
+        "a": "No. An address is public and holds no key material. Without the wallet file, the device or a seed backup, there is nothing to decrypt."
+      },
+      {
+        "q": "Can you get into an exchange account like Binance or Coinbase?",
+        "a": "No. Exchange accounts are controlled by the exchange. Contact the exchange's support through its official website and follow its identity checks."
+      },
+      {
+        "q": "What happens to my wallet file after the case?",
+        "a": "Files are shared through a secure vault system with no third-party access, and access stays restricted to Lenix's technical team and the client. Files are removed when the case is complete or when you ask us to remove them."
+      },
+      {
+        "q": "Do you take custody of recovered funds?",
+        "a": "No. When access is restored, you move the assets yourself. Lenix does not take custody of recovered cryptocurrency."
+      },
+      {
+        "q": "How do I know a wallet recovery service is legitimate?",
+        "a": "Check what it asks for, what it promises and what it charges before the work starts. A legitimate crypto wallet recovery service never asks for your seed phrase, never guarantees a result and explains its limits in writing. Our guide to [how to spot a fake recovery service](https://lenixprotocol.com/en/wallet-decryption/recovery-scam-checks) lists nine checks, with official sources."
+      }
+    ]
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Crypto wallet recovery service",
+        "serviceType": "Crypto wallet password recovery",
+        "url": "https://lenixprotocol.com/en/wallet-decryption",
+        "description": "Assessment and recovery attempts for crypto wallets the client already owns: forgotten passwords, damaged wallet files and partial backups.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Lenix Protocol",
+          "url": "https://lenixprotocol.com"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Supported wallets: all BTC and ERC-20 wallets",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Bitcoin Core wallet.dat"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Electrum wallets"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "BIP38 encrypted private keys"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "MetaMask vaults"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "JSON and UTC keystores"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Other standard BTC and ERC-20 wallet formats"
+              }
+            }
+          ]
+        },
+        "offers": {
+          "@type": "Offer",
+          "description": "Success-based fee: assessment and recovery happen first, then Lenix is paid a percentage of recovered funds. No upfront payment."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can a forgotten crypto wallet password be recovered?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sometimes. It depends on what you still have and what you remember. If you hold the wallet file and recall parts of the password, a structured search can work. If you have only an address, or a long random password with no record of it, it cannot be done. We tell you which case you are in before any paid work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to send you my seed phrase or password?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Never. We will never ask for your seed phrase, private keys or wallet password, and nobody who does is acting in your interest. Do not type them into a web form, chat window or email."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I only remember part of my password?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That is the most common starting point, and it is useful. Each fragment you remember cuts the number of candidates sharply. Write down base words, numbers, symbols and habits before you contact anyone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you recover a wallet if I only have the address?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. An address is public and holds no key material. Without the wallet file, the device or a seed backup, there is nothing to decrypt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you get into an exchange account like Binance or Coinbase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Exchange accounts are controlled by the exchange. Contact the exchange's support through its official website and follow its identity checks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my wallet file after the case?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Files are shared through a secure vault system with no third-party access, and access stays restricted to Lenix's technical team and the client. Files are removed when the case is complete or when you ask us to remove them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you take custody of recovered funds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When access is restored, you move the assets yourself. Lenix does not take custody of recovered cryptocurrency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know a wallet recovery service is legitimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check what it asks for, what it promises and what it charges before the work starts. A legitimate crypto wallet recovery service never asks for your seed phrase, never guarantees a result and explains its limits in writing. Our guide to how to spot a fake recovery service lists nine checks, with official sources."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://lenixprotocol.com/en"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Crypto wallet recovery service",
+            "item": "https://lenixprotocol.com/en/wallet-decryption"
+          }
+        ]
+      }
+    ]
+  }
+}

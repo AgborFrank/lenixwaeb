@@ -1,12 +1,13 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { HomeSectionHeader } from "./home-section-header";
 import { home } from "@/lib/home-styles";
 
 export default function Credibility() {
   const t = useTranslations("Home.Credibility");
+  const locale = useLocale();
 
   return (
     <section className={`${home.section} bg-black`}>
@@ -33,6 +34,16 @@ export default function Credibility() {
             </Link>
           </article>
         </div>
+
+        {locale === "en" ? (
+          <p className="mt-8 text-center text-sm text-neutral-400">
+            Still hold the wallet file and lost the password? Read our{" "}
+            <Link href="/wallet-decryption" className={home.textLink}>
+              crypto wallet recovery
+            </Link>{" "}
+            page.
+          </p>
+        ) : null}
       </div>
     </section>
   );

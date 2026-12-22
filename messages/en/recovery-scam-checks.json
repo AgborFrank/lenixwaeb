@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "title": "Wallet Recovery Scams: 9 Checks Before You Pay | Lenix",
+    "description": "Fake wallet recovery services ask for seeds, deposits or remote access. Use these 9 checks, with official sources, before you share any wallet file."
+  },
+  "slug": "/en/wallet-decryption/recovery-scam-checks",
+  "h1": "Crypto wallet recovery scams: 9 checks before you share anything",
+  "byline": "By Lenix Research Team · Last reviewed: December 21, 2026",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**How do you spot a crypto wallet recovery scam?**"
+    },
+    {
+      "type": "quote",
+      "text": "A crypto wallet recovery scam shows itself in what the provider asks for. Walk away if they contacted you first, want a seed phrase or private key, charge upfront \"gas\", \"tax\" or \"release\" fees, guarantee results, ask for remote access, push secrecy or urgency, claim government ties, show only self-hosted reviews, or give you no written scope."
+    },
+    {
+      "type": "p",
+      "text": "**We will never ask for your seed phrase.** We also never ask for private keys, screen sharing, verification deposits or advance fees. Use that as the baseline when you judge any provider, including us."
+    },
+    {
+      "type": "h2",
+      "text": "The 9 checks"
+    },
+    {
+      "type": "p",
+      "text": "A crypto wallet recovery scam rarely shows all nine signs, and any one is reason to stop. Two or more means walk away. The checks apply to a [crypto wallet recovery service](https://lenixprotocol.com/en/wallet-decryption) as much as to anyone else."
+    },
+    {
+      "type": "h3",
+      "text": "1. They contacted you first"
+    },
+    {
+      "type": "p",
+      "text": "The FBI warns that representatives of fraudulent recovery businesses may contact victims directly on social media or messaging platforms, and may advertise in comment sections and search results. If an unknown person says they can recover your crypto, the FBI's advice is to release no financial or personal information and send no money. A crypto wallet recovery scam often starts with an unsolicited message, because the scammer needs a target who is already worried."
+    },
+    {
+      "type": "h3",
+      "text": "2. They ask for a seed phrase or private key"
+    },
+    {
+      "type": "p",
+      "text": "A seed phrase is enough to rebuild a wallet and move everything in it. That is how wallet standards such as BIP39 work, and why Electrum's FAQ describes restoring a wallet from its seed alone. Nobody who is helping you needs it. Electrum's documentation describes attackers who reply to forum posts claiming to be \"Electrum support\" and ask for your seed words, then states that there is no customer service and that such messages are scams. MetaMask's own guidance on passwords is blunt: anyone who asks for your password is trying to scam you, and MetaMask Support will never ask for it. The same rule covers seed phrases and keys."
+    },
+    {
+      "type": "h3",
+      "text": "3. They want upfront, \"gas\", \"tax\" or \"release\" fees"
+    },
+    {
+      "type": "p",
+      "text": "The CFTC calls recovery scams a form of advance-fee fraud: you are asked to pay upfront for the chance of a much bigger sum later. The FBI describes fraudsters who charge an upfront fee and then stop replying, or who deliver an incomplete tracing report and ask for more money. Being paid for work is normal. Being asked for a new fee every time you ask about progress is not, and neither is a fee that must be paid before anyone will tell you what the work involves."
+    },
+    {
+      "type": "h3",
+      "text": "4. They guarantee a result"
+    },
+    {
+      "type": "p",
+      "text": "Nobody can guarantee access to a wallet. Bitcoin Core's documentation says there is no way to recover a lost passphrase, and Electrum's FAQ says that if you lose both password and seed there is no way to recover your money. A provider can only search from what you remember, so every crypto wallet recovery scam leans on a promise the technology cannot keep. The FBI lists promises about an ability to recover funds among the warning signs."
+    },
+    {
+      "type": "h3",
+      "text": "5. They want screen sharing or a remote-access app"
+    },
+    {
+      "type": "p",
+      "text": "Remote access gives someone control of your computer, including your wallet software and your logged-in accounts. The FTC's guidance on tech support scams describes scammers who ask for remote access and then pretend to run diagnostics. A recovery provider needs a file and a conversation, not control of your machine."
+    },
+    {
+      "type": "h3",
+      "text": "6. They push pressure and secrecy"
+    },
+    {
+      "type": "p",
+      "text": "Urgency and secrecy keep you from checking. The FBI describes scammers who move victims into group chats on messaging apps \"for supposed secrecy and safety\". A legitimate provider lets you pause, ask questions and talk to someone else first."
+    },
+    {
+      "type": "h3",
+      "text": "7. They claim government or law-firm ties"
+    },
+    {
+      "type": "p",
+      "text": "The FBI says no law firms are officially authorized partners of U.S. government agencies, and that scammers invent agencies or impersonate real lawyers. It also states that law enforcement does not charge victims a fee for investigating crimes, and that private recovery companies cannot issue seizure orders. If someone claims an affiliation, contact the agency yourself, using the number on its official website."
+    },
+    {
+      "type": "h3",
+      "text": "8. Their reviews live only on their own site"
+    },
+    {
+      "type": "p",
+      "text": "The CFTC describes fraud-recovery sites that carry reassuring testimonials, A-plus ratings and five-star reviews, and that place press releases in news outlets, through distribution services, so the praise looks independent. That playbook makes a crypto wallet recovery scam look established. Treat reviews on a provider's own site as marketing. Look for independent discussion, and test the provider's claims rather than its ratings."
+    },
+    {
+      "type": "h3",
+      "text": "9. You get no written scope"
+    },
+    {
+      "type": "p",
+      "text": "The FBI says to beware of vague language and a minimal online presence. Before you hand over anything, ask for the scope in writing: what the provider will attempt, what it needs from you, what it will charge and when, and what happens to your file afterward. If they cannot or will not write it down, stop."
+    },
+    {
+      "type": "h2",
+      "text": "What official agencies say"
+    },
+    {
+      "type": "p",
+      "text": "Three public sources describe the crypto wallet recovery scam pattern and are worth reading in full:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "The FBI's [IC3 alert on companies falsely claiming to recover lost crypto](https://www.ic3.gov/PSA/2023/PSA230811) describes upfront fees, fake tracing reports and false law-enforcement ties.",
+        "The CFTC's [Recovery Frauds advisory](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/RecoveryFrauds.html) explains why victims are targeted twice.",
+        "The FBI's [2025 alert on fictitious law firms](https://www.fbi.gov/investigate/cyber/alerts/2025/fictitious-law-firms-targeting-cryptocurrency-scam-victims-combine-multiple-exploitation-tactics-while-offering-to-recover-funds) lists red flags and due-diligence steps, including asking for proof of a law license and treating every unexpected contact as untrusted."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "How to verify Lenix without knowing who we are"
+    },
+    {
+      "type": "p",
+      "text": "Lenix does not publish personal names. That is policy, and we know it makes some readers more cautious. A name is not proof, since scammers borrow real ones, so here is what you can check instead:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**We never ask for what scammers ask for.** No seed phrase, private key, screen sharing, verification deposit or advance unlock fee.",
+        "**Assessment before any paid work.** You hear whether recovery is realistic, and on what basis, before you commit.",
+        "**Scope and fee terms before you commit.**",
+        "**You move the funds.** We do not take custody of recovered cryptocurrency.",
+        "**No affiliation claims.** We do not claim to be a law firm or a government body, or to work with one.",
+        "**Published limits.** Our page lists the cases we decline, including address-only cases and lost hardware PINs with no backup."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "You can read [how we work and what we refuse](https://lenixprotocol.com/en/about) and the [crypto wallet recovery service](https://lenixprotocol.com/en/wallet-decryption) page. Use it as a test against every crypto wallet recovery scam pattern above, and hold us to it: if we ever ask for something on the never-ask list, it is not us."
+    },
+    {
+      "type": "h2",
+      "text": "Wallet recovery is not the same as stolen crypto recovery"
+    },
+    {
+      "type": "p",
+      "text": "Two different problems share the word \"recovery\". Getting into a wallet you own is a technical search that depends on your file and your memory. Getting stolen funds back is not technical in that sense: the FBI notes that exchanges freeze accounts only through internal processes or legal process, and that private companies cannot issue seizure orders. A crypto wallet recovery scam can target either group, but the FBI and the CFTC both describe scammers going after people who have already lost money and are looking for help."
+    },
+    {
+      "type": "p",
+      "text": "If your loss is a theft, [blockchain tracing](https://lenixprotocol.com/en/blockchain-forensics) can show where the funds went. If you still hold the wallet and lost the password, start with the [wallet password recovery](https://lenixprotocol.com/en/wallet-decryption) page."
+    },
+    {
+      "type": "h2",
+      "text": "If you have already paid"
+    },
+    {
+      "type": "p",
+      "text": "Stop sending money, even if the provider says the next payment unlocks everything. Keep every message, wallet address, transaction hash and payment record. The FBI asks victims to report to their local FBI field office and to the Internet Crime Complaint Center at ic3.gov; outside the United States, report to your local police. Be ready for follow-up approaches: the CFTC notes that most fraud victims are targeted more than once, and recovery offers are one way that happens."
+    },
+    {
+      "type": "h2",
+      "text": "Before you share any wallet file"
+    },
+    {
+      "type": "p",
+      "text": "Check the provider against the nine checks, ask for the scope in writing and keep your seed phrase to yourself. **We will never ask for your seed phrase.**"
+    },
+    {
+      "type": "p",
+      "text": "[Describe your case to us](https://lenixprotocol.com/en/contact) only after you are comfortable with the checks above."
+    }
+  ],
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Is every crypto wallet recovery service a scam?",
+        "a": "No. Recovering a wallet you own is a real technical service. The category is also heavily abused, so judge any provider by what it asks for, what it promises and how it charges, not by how professional its website looks."
+      },
+      {
+        "q": "Is it safe to upload my wallet file to a recovery website?",
+        "a": "Not before you have checked the provider against the nine checks above and agreed what happens to the file and when it is deleted. Never upload or paste a seed phrase or private key anywhere. A wallet file is encrypted, but whoever holds it can try to guess the password offline."
+      },
+      {
+        "q": "Are free crypto recovery services legitimate?",
+        "a": "Apply the same checks. Ask what the service costs, when you would pay and what you must hand over. A free offer that asks for your seed phrase, remote access or a deposit is a theft attempt, not a service."
+      },
+      {
+        "q": "Does a service with no named staff have to be a scam?",
+        "a": "No, and a name proves little. The FBI warns that scammers impersonate real lawyers and real firms, so a name can be borrowed. Judge the process instead: no seed requests, a written scope, no upfront release fees and no promised result."
+      },
+      {
+        "q": "What should I do if I already paid a recovery scammer?",
+        "a": "Stop paying, keep every message, address and transaction record, and report it to your local FBI field office and the FBI's Internet Crime Complaint Center at ic3.gov if you are in the United States, or to your local police elsewhere. Expect further offers after a crypto wallet recovery scam: the CFTC notes that recovery scams target people who were already defrauded."
+      }
+    ]
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Crypto wallet recovery scams: 9 checks before you share anything",
+        "description": "Fake wallet recovery services ask for seeds, deposits or remote access. Use these 9 checks, with official sources, before you share any wallet file.",
+        "mainEntityOfPage": "https://lenixprotocol.com/en/wallet-decryption/recovery-scam-checks",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": {
+          "@type": "Organization",
+          "name": "Lenix Protocol",
+          "url": "https://lenixprotocol.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Lenix Protocol",
+          "url": "https://lenixprotocol.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is every crypto wallet recovery service a scam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Recovering a wallet you own is a real technical service. The category is also heavily abused, so judge any provider by what it asks for, what it promises and how it charges, not by how professional its website looks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to upload my wallet file to a recovery website?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not before you have checked the provider against the nine checks above and agreed what happens to the file and when it is deleted. Never upload or paste a seed phrase or private key anywhere. A wallet file is encrypted, but whoever holds it can try to guess the password offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are free crypto recovery services legitimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Apply the same checks. Ask what the service costs, when you would pay and what you must hand over. A free offer that asks for your seed phrase, remote access or a deposit is a theft attempt, not a service."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a service with no named staff have to be a scam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, and a name proves little. The FBI warns that scammers impersonate real lawyers and real firms, so a name can be borrowed. Judge the process instead: no seed requests, a written scope, no upfront release fees and no promised result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do if I already paid a recovery scammer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stop paying, keep every message, address and transaction record, and report it to your local FBI field office and the FBI's Internet Crime Complaint Center at ic3.gov if you are in the United States, or to your local police elsewhere. Expect further offers after a crypto wallet recovery scam: the CFTC notes that recovery scams target people who were already defrauded."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://lenixprotocol.com/en"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Crypto wallet recovery service",
+            "item": "https://lenixprotocol.com/en/wallet-decryption"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Recovery scam checks",
+            "item": "https://lenixprotocol.com/en/wallet-decryption/recovery-scam-checks"
+          }
+        ]
+      }
+    ]
+  }
+}

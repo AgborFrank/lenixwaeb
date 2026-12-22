@@ -64,7 +64,11 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
   );
 }
 
-export default function Footer() {
+export default function Footer({
+  hideCryptoRecoveryLinks = false,
+}: {
+  hideCryptoRecoveryLinks?: boolean;
+} = {}) {
   const t = useTranslations();
   const company = useCompanyContact();
 
@@ -159,9 +163,11 @@ export default function Footer() {
             <li>
               <FooterLink href="/banking-finance">{t("Footer.links.banking_finance")}</FooterLink>
             </li>
+            {hideCryptoRecoveryLinks ? null : (
             <li>
               <FooterLink href="/crypto-recovery">{t("Header.solutions.recovery.title")}</FooterLink>
             </li>
+            )}
             <li>
               <FooterLink href="/purchase-refund">{t("Header.solutions.refund.title")}</FooterLink>
             </li>
@@ -220,12 +226,14 @@ export default function Footer() {
             <li>
               <FooterLink href="#">{t("Footer.links.disclaimer")}</FooterLink>
             </li>
+            {hideCryptoRecoveryLinks ? null : (
             <li className="pt-2">
               <Link href="/crypto-recovery" className={`${home.btnPrimary} gap-2`}>
                 <span>{t("Footer.buttons.recover_assets")}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </li>
+            )}
           </FooterColumn>
         </div>
 
